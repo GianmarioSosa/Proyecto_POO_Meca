@@ -10,12 +10,12 @@ def mostrar_menu():
     print("2. Instalar nuevo generador")
     print("3. Realizar mantenimiento")
     print("4. Simular jornada climatica")
-    print("5. Gestion de sectores conectados (CRUD SQL)")
+    print("5. Gestion de sectores conectados")
     print("6. Reporte de balance energetico")
     print("7. Guardar cambios y salir")
 
 def mostrar_submenu_sectores():
-    print("\n GESTION DE SECTORES (SQLITE)")
+    print("\n GESTION DE SECTORES")
     print("1. Agregar nuevo sector")
     print("2. Listar todos los sectores")
     print("3. Filtrar sectores por prioridad")
@@ -40,16 +40,20 @@ def ver_telemetria(generadores):
         equipo.mostrar_telemetria()
 
 def instalar_generador(generadores):
-    print("\n--- INSTALAR NUEVO GENERADOR ---")
+    print("\n INSTALAR NUEVO GENERADOR")
     print("1. Panel Solar")
     print("2. Aerogenerador")
     print("3. Micro Turbina Hidro")
 
     try:
         tipo_opcion = int(input("Seleccione el tipo de generador (1-3): "))
-        codigo = input("Ingrese el codigo del equipo (ej. SOL-02): ").strip()
+        codigo = input("Ingrese el codigo del equipo (ej. SOL-02): ")
         capacidad = float(input("Ingrese la capacidad maxima (kWh): "))
-        salud = float(input("Ingrese la salud inicial (0-100, por defecto 100): "))
+        salud_texto = input("Ingrese la salud inicial (0-100, por defecto 100): ")
+        if salud_texto == "":
+            salud = 100.0
+        else:
+            salud = float(salud_texto)
 
         if tipo_opcion == 1:
             angulo = float(input("Ingrese el angulo de inclinacion (0-90 grados): "))
@@ -64,6 +68,10 @@ def instalar_generador(generadores):
             print("Opcion de tipo no valida.")
             return
 
+        if buscar_generador_por_codigo(generadores, codigo) is not None:
+            print(f"Error: Ya existe un generador con el codigo '{codigo}'.")
+            return
+
         generadores.append(nuevo_equipo)
         print(f"Generador '{nuevo_equipo.get_codigo()}' agregado correctamente.")
     except ValueError as error:
@@ -75,7 +83,7 @@ def realizar_mantenimiento(generadores):
         print("No hay generadores registrados para mantener.")
         return
 
-    codigo = input("Ingrese el codigo del generador: ").strip()
+    codigo = input("Ingrese el codigo del generador: ")
     equipo = buscar_generador_por_codigo(generadores, codigo)
 
     if equipo is None:
@@ -154,9 +162,9 @@ def gestionar_sectores():
 
         if opcion == 1:
             try:
-                nombre = input("Ingrese el nombre del sector: ").strip()
+                nombre = input("Ingrese el nombre del sector: ")
                 demanda = float(input("Ingrese la demanda en kWh: "))
-                prioridad = input("Ingrese la prioridad (Alta, Media o Baja): ").strip()
+                prioridad = input("Ingrese la prioridad (Alta, Media o Baja): ")
                 nuevo_sector = Sector(nombre, demanda, prioridad)
                 nuevo_sector.guardar()
             except ValueError as error:
@@ -172,7 +180,7 @@ def gestionar_sectores():
                     print(f"ID: {sec.id}. Nombre: {sec.nombre}. Demanda: {sec.demanda_kwh} kWh. Prioridad: {sec.prioridad}")
 
         elif opcion == 3:
-            prioridad = input("Ingrese la prioridad a filtrar (Alta, Media o Baja): ").strip()
+            prioridad = input("Ingrese la prioridad a filtrar (Alta, Media o Baja): ")
             if prioridad != "Alta" and prioridad != "Media" and prioridad != "Baja":
                 print("Prioridad no valida. Use Alta, Media o Baja.")
                 continue
@@ -200,16 +208,16 @@ def gestionar_sectores():
                     continue
 
                 print("Desea cambiar la demanda? (s/n): ")
-                resp_dem = input().strip().lower()
+                resp_dem = input().upper()
                 nueva_demanda = None
-                if resp_dem == "s":
+                if resp_dem == "S":
                     nueva_demanda = float(input("Nueva demanda en kWh: "))
 
                 print("Desea cambiar la prioridad? (s/n): ")
-                resp_prio = input().strip().lower()
+                resp_prio = input().upper()
                 nueva_prioridad = None
-                if resp_prio == "s":
-                    nueva_prioridad = input("Nueva prioridad (Alta, Media o Baja): ").strip()
+                if resp_prio == "S":
+                    nueva_prioridad = input("Nueva prioridad (Alta, Media o Baja): ")
 
                 sector_encontrado.actualizar(nueva_demanda, nueva_prioridad)
             except ValueError as error:
@@ -242,13 +250,11 @@ def gestionar_sectores():
 def reportar_balance(generadores, ultima_generacion):
     print("\n REPORTE DE BALANCE ENERGETICO")
     if ultima_generacion is None:
-        print("No hay una jornada simulada aun. Se estimara una jornada con clima 'soleado'.")
-        generacion_total = 0.0
-        for equipo in generadores:
-            try:
-                generacion_total = generacion_total + equipo.generar_energia("soleado")
-            except ValueError:
-                pass
+        print("No hay una jornada simulada aun. Debe simular una jornada primero.")
+        generacion_total = simular_jornada(generadores)
+        if generacion_total is None:
+            print("No se pudo generar el reporte de balance energetico.")
+            return
     else:
         generacion_total = ultima_generacion
 

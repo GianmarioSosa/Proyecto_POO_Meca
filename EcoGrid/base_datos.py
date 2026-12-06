@@ -97,7 +97,7 @@ class Sector:
         conexion = sqlite3.connect(cls.NOMBRE_BD)
         cursor = conexion.cursor()
         cursor.execute("SELECT SUM(demanda_kwh) FROM sectores")
-        resultado = cursor.fetchone()[0]
+        resultado = cursor.fetchall()[0][0]
         conexion.close()
         if resultado is None:
             return 0.0

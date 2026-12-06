@@ -9,7 +9,7 @@ def cargar_generadores(ruta_archivo="generadores.json"):
 
         for elemento in datos:
             tipo = elemento["tipo"]
-            if tipo == "Panel Solar":
+            if tipo == "PanelSolar":
                 generador = PanelSolar(
                     elemento["codigo"],
                     elemento["capacidad_max_kwh"],
@@ -27,7 +27,7 @@ def cargar_generadores(ruta_archivo="generadores.json"):
                     elemento["encendido"]
                 )
                 lista_generadores.append(generador)
-            elif tipo == "Micro Turbina Hidro":
+            elif tipo == "MicroTurbinaHidro":
                 generador = MicroTurbinaHidro(
                     elemento["codigo"],
                     elemento["capacidad_max_kwh"],
@@ -41,6 +41,9 @@ def cargar_generadores(ruta_archivo="generadores.json"):
 
     except FileNotFoundError:
         print("No se encontró el archivo generadores.json. Se inicia con una lista vacía.")
+    except json.JSONDecodeError:
+        print("Error: El archivo generadores.json está corrupto. Se inicia con una lista vacía.")
+        return []
 
     return lista_generadores
 
