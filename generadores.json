@@ -1,0 +1,10 @@
+[
+    {
+        "tipo": "MicroTurbinaHidro",
+        "codigo": "SOL-01",
+        "capacidad_max_kwh": 120.0,
+        "salud": 60.0,
+        "encendido": true,
+        "caudal_nominal": 20.0
+    }
+]
