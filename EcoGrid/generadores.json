@@ -1,0 +1,26 @@
+[
+    {
+        "tipo": "Panel Solar",
+        "codigo": "SOL-01",
+        "capacidad_max_kwh": 45.0,
+        "salud": 92,
+        "encendido": true,
+        "angulo_inclinacion": 18.0
+    },
+    {
+        "tipo": "Aerogenerador",
+        "codigo": "EOL-01",
+        "capacidad_max_kwh": 75.0,
+        "salud": 88,
+        "encendido": true,
+        "longitud_aspas": 5.2
+    },
+    {
+        "tipo": "Micro Turbina Hidro",
+        "codigo": "HID-01",
+        "capacidad_max_kwh": 60.0,
+        "salud": 100,
+        "encendido": true,
+        "caudal_nominal": 14.0
+    }
+]
