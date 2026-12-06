@@ -1,6 +1,6 @@
 [
     {
-        "tipo": "Panel Solar",
+        "tipo": "PanelSolar",
         "codigo": "SOL-01",
         "capacidad_max_kwh": 45.0,
         "salud": 92,
@@ -16,7 +16,7 @@
         "longitud_aspas": 5.2
     },
     {
-        "tipo": "Micro Turbina Hidro",
+        "tipo": "MicroTurbinaHidro",
         "codigo": "HID-01",
         "capacidad_max_kwh": 60.0,
         "salud": 100,

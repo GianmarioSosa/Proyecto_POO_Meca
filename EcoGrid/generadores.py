@@ -107,7 +107,7 @@ class PanelSolar(GeneradorEnergia):
 
     def a_diccionario(self):
         return {
-            "tipo": "Panel Solar",
+            "tipo": "PanelSolar",
             "codigo": self.get_codigo(),
             "capacidad_max_kwh": self.get_capacidad_max_kwh(),
             "salud": self.get_salud(),
@@ -205,7 +205,7 @@ class MicroTurbinaHidro(GeneradorEnergia):
 
     def a_diccionario(self):
         return {
-            "tipo": "Micro Turbina Hidro",
+            "tipo": "MicroTurbinaHidro",
             "codigo": self.get_codigo(),
             "capacidad_max_kwh": self.get_capacidad_max_kwh(),
             "salud": self.get_salud(),
